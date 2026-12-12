@@ -83,7 +83,7 @@ Each setting runs in a fresh CPU process. Score-only and complete-generation sco
 
 We can see that the scoring-time advantage grows with graph size. At 512 nodes, sparse scoring takes 0.601 ms compared with 15.285 ms for all-pairs candidate scoring. This makes sparse scoring about 25.4 times faster. Scoring fewer candidates helps at this size.
 
-For complete generation, sparse generation uses about 38.1% less process memory at 512 nodes and takes about 3.27 times longer. So the faster scoring does not translate into faster complete generation in this implementation.
+For complete generation at 512 nodes, sparse generation takes about 3.27 times longer. Its sampled process memory is lower (274.47 MiB versus 443.64 MiB), but this figure includes the memory already used by Python and PyTorch. So the faster scoring does not translate into faster complete generation in this implementation.
 
 The INT8 variant provides no consistent speedup across the tested sizes. At 512 nodes, it takes 311.324 ms compared with 288.886 ms for the unquantized sparse generator.
 
@@ -99,4 +99,4 @@ All three strategies succeed in all 90 attempted frames and keep 64 edges on ave
 
 We can see that retaining connections reduces mean churn from 13.816 to 1.678. Since churn counts added and removed edges, this means the graph changes less between frames.
 
-The retention strategies also have a higher mean λ₂, which indicates stronger algebraic connectivity. The `retain` and `learned_retain` values are identical at the reported precision, so these averages show no additional benefit from learned scores on churn or λ₂ in this experiment.
+The retention strategies also have a higher mean λ₂, which indicates stronger algebraic connectivity. `retain` and `learned_retain` produced exactly the same graphs in all 90 frames, so the learned scores had no effect in this experiment.
