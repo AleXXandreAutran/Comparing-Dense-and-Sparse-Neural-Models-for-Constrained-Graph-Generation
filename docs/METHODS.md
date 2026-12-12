@@ -83,7 +83,7 @@ We report changes in connections (edge churn), connectivity, resilience, runtime
 
 ## Reproducibility
 
-Each run saves its configuration, a snapshot of the source code, environment details, dataset hashes, checkpoints, generated samples, and trajectories.
+Each run saves its configuration, source code hashes, environment details, dataset hashes, checkpoints, generated samples, and trajectories.
 
 Verification recomputes the metrics and checks the graph constraints. Automated tests cover constraints, metrics, profiling, and imported samples. 
 
